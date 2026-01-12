@@ -19,7 +19,7 @@ body{
     overflow:hidden;
 }
 
-/* LOGO TOP RIGHT */
+/* LOGO */
 .top-image{
     position:fixed;
     top:20px;
@@ -30,14 +30,14 @@ body{
     border-radius:18px;
     box-shadow:0 10px 30px rgba(0,0,0,.7);
     z-index:3;
-    transition:transform .3s ease, box-shadow .3s ease;
+    transition:.3s;
 }
 .top-image:hover{
     transform:scale(1.08);
     box-shadow:0 0 30px rgba(0,255,224,.9);
 }
 
-/* PARTICLE BACKGROUND */
+/* BACKGROUND */
 canvas{
     position:fixed;
     inset:0;
@@ -53,10 +53,8 @@ canvas{
     border-radius:22px;
     background:rgba(255,255,255,.06);
     backdrop-filter:blur(14px);
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.9),
-        inset 0 0 35px rgba(255,255,255,.05);
-    animation:enter 1.8s ease forwards;
+    box-shadow:0 30px 80px rgba(0,0,0,.9);
+    animation:enter 1.6s ease forwards;
     opacity:0;
 }
 
@@ -81,9 +79,28 @@ p{
     animation:glow 2s infinite alternate;
 }
 
+/* ABOUT LINK */
+.about{
+    margin-top:26px;
+    font-size:15px;
+}
+
+.about a{
+    color:#00ffe0;
+    text-decoration:none;
+    border-bottom:1px solid rgba(0,255,224,.6);
+    padding-bottom:2px;
+    transition:.25s;
+}
+
+.about a:hover{
+    color:#fff;
+    border-bottom-color:#fff;
+}
+
 /* LANGUAGE */
 .lang-select{
-    margin-top:28px;
+    margin-top:22px;
     background:transparent;
     color:#fff;
     border:1px solid rgba(255,255,255,.25);
@@ -97,10 +114,10 @@ p{
 /* ANIMATION */
 @keyframes enter{
     from{opacity:0;transform:translateY(40px) scale(.96)}
-    to{opacity:1;transform:translateY(0) scale(1)}
+    to{opacity:1;transform:none}
 }
 @keyframes glow{
-    from{box-shadow:0 0 10px #00ffe0}
+    from{box-shadow:0 0 8px #00ffe0}
     to{box-shadow:0 0 26px #00ffe0}
 }
 </style>
@@ -108,13 +125,10 @@ p{
 
 <body>
 
-<!-- LOGO -->
 <a href="https://ibb.co.com/5XvLRCNc" target="_blank">
-    <img
-        src="https://i.ibb.co.com/Y48hLJzj/8781-transformed.jpg"
-        alt="FrostEmerald Logo"
-        class="top-image"
-    >
+    <img src="https://i.ibb.co.com/Y48hLJzj/8781-transformed.jpg"
+         alt="FrostEmerald Logo"
+         class="top-image">
 </a>
 
 <canvas id="bg"></canvas>
@@ -123,6 +137,10 @@ p{
     <h1 id="title"></h1>
     <div class="divider"></div>
     <p id="desc"></p>
+
+    <div class="about">
+        <a id="aboutLink" href="https://frostemeraldgg.github.io/About/"></a>
+    </div>
 
     <select id="langSelect" class="lang-select">
         <option value="auto">Auto</option>
@@ -135,71 +153,85 @@ p{
 
 <script>
 /* PARTICLES */
-const canvas=document.getElementById("bg"),ctx=canvas.getContext("2d");
-let w,h,particles=[];
-function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight}
-addEventListener("resize",resize);resize();
-
-for(let i=0;i<90;i++)particles.push({
-    x:Math.random()*w,
-    y:Math.random()*h,
+const c=document.getElementById("bg"),x=c.getContext("2d");
+let w,h,p=[];
+function r(){w=c.width=innerWidth;h=c.height=innerHeight}
+addEventListener("resize",r);r();
+for(let i=0;i<90;i++)p.push({
+    x:Math.random()*w,y:Math.random()*h,
     r:Math.random()*2+.5,
     dx:(Math.random()-.5)*.35,
     dy:(Math.random()-.5)*.35
 });
-
-(function anim(){
-    ctx.clearRect(0,0,w,h);
-    for(const p of particles){
-        p.x+=p.dx; p.y+=p.dy;
-        if(p.x<0||p.x>w)p.dx*=-1;
-        if(p.y<0||p.y>h)p.dy*=-1;
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle="rgba(0,255,224,.65)";
-        ctx.fill();
-    }
-    requestAnimationFrame(anim);
+(function a(){
+    x.clearRect(0,0,w,h);
+    p.forEach(o=>{
+        o.x+=o.dx;o.y+=o.dy;
+        if(o.x<0||o.x>w)o.dx*=-1;
+        if(o.y<0||o.y>h)o.dy*=-1;
+        x.beginPath();
+        x.arc(o.x,o.y,o.r,0,7);
+        x.fillStyle="rgba(0,255,224,.6)";
+        x.fill();
+    });
+    requestAnimationFrame(a);
 })();
 
-/* LANGUAGE + LOCALSTORAGE */
+/* LANGUAGE */
 const APP="FrostEmerald";
 const KEY="frosteemerald_lang";
 
 const LANG={
-    en:{t:"COMING SOON",d:`This website is still under development. Please wait until ${APP} is officially launched!`},
-    id:{t:"SEGERA HADIR",d:`Website ini masih dalam pengembangan, mohon tunggu sampai ${APP} diluncurkan!`},
-    ja:{t:"近日公開",d:`このウェブサイトは現在開発中です。${APP}の正式リリースまでお待ちください。`},
-    fr:{t:"BIENTÔT DISPONIBLE",d:`Ce site est encore en développement. Veuillez attendre le lancement officiel de ${APP}.`}
+    en:{
+        t:"COMING SOON",
+        d:`This website is still under development. Please wait until ${APP} is officially launched!`,
+        a:"About FrostEmerald"
+    },
+    id:{
+        t:"SEGERA HADIR",
+        d:`Website ini masih dalam pengembangan, mohon tunggu sampai ${APP} diluncurkan!`,
+        a:"Tentang FrostEmerald"
+    },
+    ja:{
+        t:"近日公開",
+        d:`このウェブサイトは現在開発中です。${APP}の正式リリースまでお待ちください。`,
+        a:"FrostEmeraldについて"
+    },
+    fr:{
+        t:"BIENTÔT DISPONIBLE",
+        d:`Ce site est encore en développement. Veuillez attendre le lancement officiel de ${APP}.`,
+        a:"À propos de FrostEmerald"
+    }
 };
 
-function detectLang(){
-    const list=navigator.languages||[navigator.language];
-    for(const l of list){
-        const k=l.toLowerCase().split("-")[0];
-        if(LANG[k]) return k;
+function detect(){
+    const l=navigator.languages||[navigator.language];
+    for(const s of l){
+        const k=s.toLowerCase().split("-")[0];
+        if(LANG[k])return k;
     }
-    return "en";
+    return"en";
 }
 
-function apply(lang){
-    const d=LANG[lang]||LANG.en;
+function apply(l){
+    const d=LANG[l]||LANG.en;
     title.textContent=d.t;
     desc.textContent=d.d;
-    document.documentElement.lang=lang;
+    aboutLink.textContent=d.a;
+    document.documentElement.lang=l;
 }
 
-let saved=localStorage.getItem(KEY);
-let lang=!saved||saved==="auto"?detectLang():saved;
-apply(lang);
-langSelect.value=saved||"auto";
+let s=localStorage.getItem(KEY);
+let cur=!s||s==="auto"?detect():s;
+apply(cur);
+langSelect.value=s||"auto";
 
 langSelect.onchange=()=>{
     const v=langSelect.value;
     localStorage.setItem(KEY,v);
-    apply(v==="auto"?detectLang():v);
+    apply(v==="auto"?detect():v);
 };
 </script>
 
 </body>
-</html>
+                                       </html>
